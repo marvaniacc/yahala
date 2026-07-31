@@ -1,5 +1,6 @@
 ---
 title: د. رخساره زارع شهري
+thumbnail: /images/frame.webp
 specialty: جراحة و طب الأسنان
 medical_license: ١٥٩٣٦٦
 city: طهران
