@@ -1,3 +1,7 @@
+media:
+  input: static/images
+  output: /images
+
 content:
   - name: doctors
     label: الأطباء
