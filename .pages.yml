@@ -8,6 +8,7 @@ content:
     type: collection
     path: content/doctors
     filename: "{slug}.md"
+
     fields:
       - name: title
         label: اسم الطبيب
@@ -18,19 +19,59 @@ content:
         label: صورة الطبيب
         type: image
 
-      - name: specialty
+      - name: specialties
         label: التخصص
-        type: string
+        type: select
         required: true
+        options:
+          values:
+            - name: cardiology
+              label: طب القلب
+            - name: pediatrics
+              label: طب الأطفال
+            - name: dentistry
+              label: طب الأسنان
+            - name: dermatology
+              label: الأمراض الجلدية
+            - name: ophthalmology
+              label: طب العيون
+            - name: obstetrics-gynecology
+              label: طب النساء والتوليد
+            - name: orthopedics
+              label: جراحة العظام
+            - name: psychiatry
+              label: الطب النفسي
+            - name: general-surgery
+              label: جراحة عامة
+            - name: ent
+              label: طب الأنف والأذن والحنجرة
 
       - name: medical_license
         label: رقم الترخيص الطبي
         type: string
 
-      - name: city
+      - name: cities
         label: المدينة
-        type: string
+        type: select
         required: true
+        options:
+          values:
+            - name: tehran
+              label: طهران
+            - name: mashhad
+              label: مشهد
+            - name: isfahan
+              label: أصفهان
+            - name: shiraz
+              label: شیراز
+            - name: tabriz
+              label: تبریز
+            - name: karaj
+              label: کرج
+            - name: qom
+              label: قم
+            - name: ahvaz
+              label: الأهواز
 
       - name: description
         label: نبذة عن الطبيب
