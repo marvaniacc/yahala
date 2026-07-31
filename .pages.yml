@@ -1,0 +1,58 @@
+content:
+  - name: doctors
+    label: الأطباء
+    type: collection
+    path: content/doctors
+    filename: "{slug}.md"
+    fields:
+      - name: title
+        label: اسم الطبيب
+        type: string
+        required: true
+
+      - name: thumbnail
+        label: صورة الطبيب
+        type: image
+
+      - name: specialty
+        label: التخصص
+        type: string
+        required: true
+
+      - name: medical_license
+        label: رقم الترخيص الطبي
+        type: string
+
+      - name: city
+        label: المدينة
+        type: string
+        required: true
+
+      - name: description
+        label: نبذة عن الطبيب
+        type: rich-text
+
+      - name: clinics
+        label: العيادات
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: اسم العيادة
+            type: string
+
+          - name: address
+            label: العنوان
+            type: string
+
+          - name: phone
+            label: الهاتف
+            type: string
+
+          - name: maps
+            label: Google Maps
+            type: string
+
+          - name: hours
+            label: ساعات العمل
+            type: string
