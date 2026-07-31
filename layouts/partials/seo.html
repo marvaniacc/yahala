@@ -1,0 +1,56 @@
+{{ $title := .Title }}
+{{ $description := "يا هلا هو دليلك الطبي الموثوق للعلاج في إيران — أطباء وعيادات موثوقة." }}
+{{ $image := "" }}
+{{ $type := "website" }}
+
+{{ if eq .Kind "home" }}
+  {{ $title = "يا هلا | دليلك الطبي الموثوق في إيران" }}
+  {{ $description = "تصفح أفضل الأطباء والعيادات الموثوقة للعلاج في إيران عبر يا هلا." }}
+{{ else if .Params.specialties }}
+  {{ $specialtyLabel := index site.Data.taxonomies.specialties .Params.specialties }}
+  {{ $cityLabel := index site.Data.taxonomies.cities .Params.cities }}
+  {{ $title = printf "%s - %s في %s | يا هلا" .Title $specialtyLabel $cityLabel }}
+  {{ if .Params.description }}
+    {{ $description = .Params.description | plainify | truncate 160 }}
+  {{ else }}
+    {{ $description = printf "احجز استشارة مع %s، %s في %s عبر يا هلا." .Title $specialtyLabel $cityLabel }}
+  {{ end }}
+  {{ with .Params.thumbnail }}{{ $image = . }}{{ end }}
+  {{ $type = "profile" }}
+{{ else }}
+  {{ $title = printf "%s | يا هلا" .Title }}
+{{ end }}
+
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ $type }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="يا هلا">
+<meta property="og:locale" content="ar_AR">
+{{ with $image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{ with $image }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
+
+{{ if .Params.specialties }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": {{ .Title | jsonify }},
+  "medicalSpecialty": {{ (index site.Data.taxonomies.specialties .Params.specialties) | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ (index site.Data.taxonomies.cities .Params.cities) | jsonify }},
+    "addressCountry": "IR"
+  }
+  {{ with .Params.thumbnail }}, "image": {{ (. | absURL) | jsonify }}{{ end }}
+}
+</script>
+{{ end }}

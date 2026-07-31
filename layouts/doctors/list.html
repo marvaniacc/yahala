@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {{ partial "seo.html" . }}
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<main class="container">
+  <h1 class="page-title">{{ .Title }}</h1>
+
+  {{ $paginator := .Paginate .Pages 12 }}
+
+  <div class="doctor-grid">
+    {{ range $paginator.Pages }}
+      {{ $doctor := . }}
+      <a class="doctor-card-list" href="{{ $doctor.RelPermalink }}">
+        {{ with $doctor.Params.thumbnail }}
+          <img class="doctor-card-image" src="{{ . }}" alt="{{ $doctor.Title }}">
+        {{ end }}
+        <div class="doctor-card-body">
+          <h2 class="doctor-card-name">{{ $doctor.Title }}</h2>
+          <p class="doctor-card-specialty">
+            {{ index site.Data.taxonomies.specialties $doctor.Params.specialties }}
+          </p>
+          <div class="tags">
+            <span class="tag tag-city">
+              {{ index site.Data.taxonomies.cities $doctor.Params.cities }}
+            </span>
+            <span class="tag tag-specialty">
+              {{ index site.Data.taxonomies.specialties $doctor.Params.specialties }}
+            </span>
+          </div>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+
+  {{ if gt $paginator.TotalPages 1 }}
+    <nav class="pagination">
+      {{ if $paginator.HasPrev }}
+        <a class="page-link" href="{{ $paginator.Prev.URL }}">السابق</a>
+      {{ end }}
+      {{ range $paginator.Pagers }}
+        <a class="page-link {{ if eq .PageNumber $paginator.PageNumber }}page-link-active{{ end }}" href="{{ .URL }}">
+          {{ .PageNumber }}
+        </a>
+      {{ end }}
+      {{ if $paginator.HasNext }}
+        <a class="page-link" href="{{ $paginator.Next.URL }}">التالي</a>
+      {{ end }}
+    </nav>
+  {{ end }}
+</main>
+</body>
+</html>

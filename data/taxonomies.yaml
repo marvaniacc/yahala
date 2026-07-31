@@ -1,0 +1,21 @@
+specialties:
+  cardiology: طب القلب
+  pediatrics: طب الأطفال
+  dentistry: طب الأسنان
+  dermatology: الأمراض الجلدية
+  ophthalmology: طب العيون
+  obstetrics-gynecology: طب النساء والتوليد
+  orthopedics: جراحة العظام
+  psychiatry: الطب النفسي
+  general-surgery: جراحة عامة
+  ent: طب الأنف والأذن والحنجرة
+
+cities:
+  tehran: طهران
+  mashhad: مشهد
+  isfahan: أصفهان
+  shiraz: شيراز
+  tabriz: تبريز
+  karaj: كرج
+  qom: قم
+  ahvaz: الأهواز

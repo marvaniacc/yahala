@@ -4,6 +4,4 @@ title = 'Yahala'
 
 [taxonomies]
   city = 'cities'
-  specialty = 'specialties'baseURL = 'https://example.org/'
-languageCode = 'en-us'
-title = 'My New Hugo Site'
+  specialty = 'specialties'
