@@ -1,3 +1,4 @@
+
 media:
   input: static/images
   output: /images
@@ -27,25 +28,25 @@ content:
         required: true
         options:
           values:
-            - name: cardiology
+            - value: cardiology
               label: طب القلب
-            - name: pediatrics
+            - value: pediatrics
               label: طب الأطفال
-            - name: dentistry
+            - value: dentistry
               label: طب الأسنان
-            - name: dermatology
+            - value: dermatology
               label: الأمراض الجلدية
-            - name: ophthalmology
+            - value: ophthalmology
               label: طب العيون
-            - name: obstetrics-gynecology
+            - value: obstetrics-gynecology
               label: طب النساء والتوليد
-            - name: orthopedics
+            - value: orthopedics
               label: جراحة العظام
-            - name: psychiatry
+            - value: psychiatry
               label: الطب النفسي
-            - name: general-surgery
+            - value: general-surgery
               label: جراحة عامة
-            - name: ent
+            - value: ent
               label: طب الأنف والأذن والحنجرة
 
       - name: medical_license
@@ -58,21 +59,21 @@ content:
         required: true
         options:
           values:
-            - name: tehran
+            - value: tehran
               label: طهران
-            - name: mashhad
+            - value: mashhad
               label: مشهد
-            - name: isfahan
+            - value: isfahan
               label: أصفهان
-            - name: shiraz
+            - value: shiraz
               label: شیراز
-            - name: tabriz
+            - value: tabriz
               label: تبریز
-            - name: karaj
+            - value: karaj
               label: کرج
-            - name: qom
+            - value: qom
               label: قم
-            - name: ahvaz
+            - value: ahvaz
               label: الأهواز
 
       - name: description
@@ -103,3 +104,90 @@ content:
           - name: hours
             label: ساعات العمل
             type: string
+
+  - name: hospitals
+    label: المستشفيات
+    type: collection
+    path: content/hospitals
+    filename:
+      template: "{primary}.md"
+      field: true
+
+    fields:
+      - name: title
+        label: اسم المستشفى
+        type: string
+        required: true
+
+      - name: thumbnail
+        label: صورة المستشفى
+        type: image
+
+      - name: hospital_type
+        label: نوع المستشفى
+        type: select
+        required: true
+        options:
+          values:
+            - value: public
+              label: حكومي
+            - value: private
+              label: خاص
+            - value: specialized
+              label: تخصصي
+
+      - name: specialties
+        label: التخصصات الطبية
+        type: string
+        list: true
+
+      - name: cities
+        label: المدينة
+        type: select
+        required: true
+        options:
+          values:
+            - value: tehran
+              label: طهران
+            - value: mashhad
+              label: مشهد
+            - value: isfahan
+              label: أصفهان
+            - value: shiraz
+              label: شیراز
+            - value: tabriz
+              label: تبریز
+            - value: karaj
+              label: کرج
+            - value: qom
+              label: قم
+            - value: ahvaz
+              label: الأهواز
+
+      - name: medical_license
+        label: رقم ترخيص المستشفى
+        type: string
+
+      - name: description
+        label: نبذة عن المستشفى
+        type: rich-text
+
+      - name: address
+        label: العنوان
+        type: string
+
+      - name: phone
+        label: الهاتف
+        type: string
+
+      - name: website
+        label: الموقع الإلكتروني
+        type: string
+
+      - name: maps
+        label: Google Maps
+        type: string
+
+      - name: hours
+        label: ساعات العمل
+        type: string
