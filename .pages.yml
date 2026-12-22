@@ -90,20 +90,12 @@ content:
             type: string
 
           - name: address
-            label: العنوان
+            label: عنوان العيادة
             type: string
 
-          - name: phone
-            label: الهاتف
-            type: string
-
-          - name: maps
-            label: Google Maps
-            type: string
-
-          - name: hours
-            label: ساعات العمل
-            type: string
+      - name: seo_content
+        label: محتوى SEO طويل
+        type: rich-text
 
   - name: hospitals
     label: المستشفيات
@@ -173,21 +165,9 @@ content:
         type: rich-text
 
       - name: address
-        label: العنوان
+        label: عنوان المستشفى
         type: string
 
-      - name: phone
-        label: الهاتف
-        type: string
-
-      - name: website
-        label: الموقع الإلكتروني
-        type: string
-
-      - name: maps
-        label: Google Maps
-        type: string
-
-      - name: hours
-        label: ساعات العمل
-        type: string
+      - name: seo_content
+        label: محتوى SEO طويل
+        type: rich-text
